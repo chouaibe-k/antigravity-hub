@@ -1,9 +1,10 @@
-const CACHE_NAME = 'antigravity-hub-v2.0';
+const CACHE_NAME = 'antigravity-hub-v3.0';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './workspace.js',
   './manifest.json',
   './icon.svg',
   './icon-192.png',

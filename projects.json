@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:50:00Z",
+  "updatedAt": "2026-12-08T05:56:17Z",
   "schemaVersion": "2.0",
   "owner": {
     "name": "Chouaïbe Kaudeer",
@@ -24,7 +24,13 @@
       "featured": true,
       "lastUpdated": "2026-12-07T05:31:29Z",
       "description": "Personal app store and direct APK distribution portal built for distributing Chouaibe's Android applications with instant version manifests and one-tap installs.",
-      "techStack": ["JavaScript", "HTML5", "CSS3", "GitHub Pages", "APK Manifest"],
+      "techStack": [
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "GitHub Pages",
+        "APK Manifest"
+      ],
       "sources": {
         "live": {
           "url": "https://chouaibe-k.github.io/ck-play/",
@@ -58,7 +64,12 @@
       "featured": true,
       "lastUpdated": "2026-12-07T05:22:49Z",
       "description": "Ultra-lightweight native Windows 10/11 Security Command Center powered by hardened Microsoft Defender policies and live global threat intelligence feeds.",
-      "techStack": ["Go", "Windows API", "Microsoft Defender Hardening", "Threat Intel Feeds"],
+      "techStack": [
+        "Go",
+        "Windows API",
+        "Microsoft Defender Hardening",
+        "Threat Intel Feeds"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/aegis-guard",
@@ -88,7 +99,13 @@
       "featured": true,
       "lastUpdated": "2026-12-07T05:05:49Z",
       "description": "Lightweight Windows system tray monitor displaying real-time battery percentages for Bluetooth keyboards, mice, and earbuds with built-in automatic updates and one-click batch installation.",
-      "techStack": ["C#", ".NET", "Windows Bluetooth GATT/PnP", "System Tray", "Batch Installer"],
+      "techStack": [
+        "C#",
+        ".NET",
+        "Windows Bluetooth GATT/PnP",
+        "System Tray",
+        "Batch Installer"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/bt-battery-tray",
@@ -123,7 +140,12 @@
       "featured": true,
       "lastUpdated": "2026-12-06T10:13:42Z",
       "description": "Turns any Android smartphone into a crisp, low-latency virtual webcam for Windows PCs with dedicated Android APK, Windows receiver package, and full source archive.",
-      "techStack": ["Android SDK", "CameraX", "Windows Virtual Camera", "Low-Latency Streaming"],
+      "techStack": [
+        "Android SDK",
+        "CameraX",
+        "Windows Virtual Camera",
+        "Low-Latency Streaming"
+      ],
       "sources": {
         "drive": {
           "folderName": "PhoneCam - Android to Windows Virtual Webcam",
@@ -149,7 +171,10 @@
     },
     {
       "id": "fostrom-capital",
-      "aliases": ["fostrom", "fostromcapital"],
+      "aliases": [
+        "fostrom",
+        "fostromcapital"
+      ],
       "name": "Fostrom Capital Website",
       "tagline": "Corporate Investment & African Gateway Portal (COMESA & SADC)",
       "category": "Web & Corporate",
@@ -160,7 +185,14 @@
       "featured": true,
       "lastUpdated": "2026-11-29T11:32:23Z",
       "description": "Official corporate website for Fostrom Capital (fostromcapital.com) guiding international investors into African economic blocks via Mauritius. Full 8,638-file site archive, database.sql, and migration guide recovered and staged in Google Drive.",
-      "techStack": ["WordPress", "PHP", "MariaDB 11.4", "HTML5", "CSS3", "JavaScript"],
+      "techStack": [
+        "WordPress",
+        "PHP",
+        "MariaDB 11.4",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/fostromcapital",
@@ -197,7 +229,9 @@
     },
     {
       "id": "ckinsights-website",
-      "aliases": ["ck-insights"],
+      "aliases": [
+        "ck-insights"
+      ],
       "name": "CK Insights Website",
       "tagline": "Official Website for CK Insights (www.ckinsights.xyz)",
       "category": "Web & Corporate",
@@ -208,7 +242,13 @@
       "featured": false,
       "lastUpdated": "2026-11-28T13:07:50Z",
       "description": "Official web portal for CK Insights (www.ckinsights.xyz) featuring a custom responsive WordPress theme (ck-insights-theme) and PowerShell automated FTP deployment pipeline.",
-      "techStack": ["WordPress PHP Theme", "HTML5", "Modern CSS", "Vanilla JS", "FTP Automation"],
+      "techStack": [
+        "WordPress PHP Theme",
+        "HTML5",
+        "Modern CSS",
+        "Vanilla JS",
+        "FTP Automation"
+      ],
       "sources": {
         "live": {
           "url": "https://www.ckinsights.xyz",
@@ -247,7 +287,14 @@
       "featured": true,
       "lastUpdated": "2026-11-16T06:58:49Z",
       "description": "High-performance multi-platform downloader supporting YouTube, TikTok, Facebook, Dailymotion, Instagram, X (Twitter), and Vimeo with quality selector (up to 4K), TikTok watermark removal, audio extraction, and creator text extraction.",
-      "techStack": ["JavaScript", "HTML5", "Node.js", "PWA", "Android WebView", "yt-dlp"],
+      "techStack": [
+        "JavaScript",
+        "HTML5",
+        "Node.js",
+        "PWA",
+        "Android WebView",
+        "yt-dlp"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/omnifetch-downloader",
@@ -288,7 +335,13 @@
       "featured": false,
       "lastUpdated": "2026-11-16T17:28:09Z",
       "description": "Manifest V3 screen recorder and annotation studio with independent audio routing (system sound, voice mic, or both), live VU meter, 4K/60FPS recording, 3 screenshot modes, and canvas annotation editor.",
-      "techStack": ["JavaScript ES6+", "Chrome MV3", "Offscreen Audio API", "WebM MediaRecorder", "HTML5 Canvas"],
+      "techStack": [
+        "JavaScript ES6+",
+        "Chrome MV3",
+        "Offscreen Audio API",
+        "WebM MediaRecorder",
+        "HTML5 Canvas"
+      ],
       "sources": {
         "drive": {
           "folderName": "CaptureCraft - Screen Recorder Extension",
@@ -318,7 +371,14 @@
       "featured": false,
       "lastUpdated": "2026-11-15T05:37:28Z",
       "description": "Content studio engineered to convert movie narratives into serialized vertical short-form AI dramas optimized for TikTok, Instagram Reels, and YouTube Shorts monetization.",
-      "techStack": ["JavaScript", "Python", "Generative AI", "Gemini Models", "AI Voice TTS", "FFmpeg"],
+      "techStack": [
+        "JavaScript",
+        "Python",
+        "Generative AI",
+        "Gemini Models",
+        "AI Voice TTS",
+        "FFmpeg"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/cinedrama-ai",
@@ -348,7 +408,13 @@
       "featured": false,
       "lastUpdated": "2026-11-15T05:10:13Z",
       "description": "Mobile defense system detecting silent background camera snooping, audio eavesdropping, call wiretapping, commercial stalkerware (Pegasus, FinSpy, FlexiSPY, mSpy), and Accessibility keylogger abuse.",
-      "techStack": ["Kotlin", "Android 15 (API 35)", "Accessibility Guard", "HTML5 Dashboard", "Shizuku/ADB"],
+      "techStack": [
+        "Kotlin",
+        "Android 15 (API 35)",
+        "Accessibility Guard",
+        "HTML5 Dashboard",
+        "Shizuku/ADB"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/aegisguard-mobile-security",
@@ -378,7 +444,14 @@
       "featured": true,
       "lastUpdated": "2026-11-14T07:07:02Z",
       "description": "Hybrid mobile & web torrent streaming app with cross-device real-time sync, instant streaming before download completes, Smart TV casting (Google Cast & AirPlay), multilingual AI dubbing, and curated TikTok AI Drama Index.",
-      "techStack": ["TypeScript", "Android SDK", "Java", "BitTorrent Protocol", "RemotePlayback", "AI Dubbing TTS"],
+      "techStack": [
+        "TypeScript",
+        "Android SDK",
+        "Java",
+        "BitTorrent Protocol",
+        "RemotePlayback",
+        "AI Dubbing TTS"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/TorrentPulse",
@@ -419,7 +492,12 @@
       "featured": false,
       "lastUpdated": "2026-11-12T11:19:29Z",
       "description": "Chrome extension injecting CSS and DOM observers into the Google Gemini web app so scrollbars remain permanently visible, wide, and clickable during long technical sessions.",
-      "techStack": ["JavaScript", "Chrome MV3", "Content Scripts", "Custom CSS"],
+      "techStack": [
+        "JavaScript",
+        "Chrome MV3",
+        "Content Scripts",
+        "Custom CSS"
+      ],
       "sources": {
         "drive": {
           "folderName": "gemini-scrollbar-restorer",
@@ -447,7 +525,13 @@
       "featured": false,
       "lastUpdated": "2026-11-11T16:55:34Z",
       "description": "Battle-tested self-elevating Windows batch optimizer that purges temp files, flushes DNS, optimizes memory paging, runs DISM/SFC health checks, and tunes responsiveness.",
-      "techStack": ["Batch", "PowerShell", "DISM", "SFC", "Windows Registry"],
+      "techStack": [
+        "Batch",
+        "PowerShell",
+        "DISM",
+        "SFC",
+        "Windows Registry"
+      ],
       "sources": {
         "drive": {
           "folderName": "Windows Fresh Booster - Performance Optimizer",
@@ -475,7 +559,15 @@
       "featured": true,
       "lastUpdated": "2026-11-11T16:01:16Z",
       "description": "Custom Windows-style OS engineered for legacy laptops using Q4OS (~140 MB RAM). Installs straight from Windows as a zero-friction dual-boot with a 5-layer security fortress (UFW, ClamAV, Cloudflare 1.1.1.2 DNS) and remote auto-updates.",
-      "techStack": ["Debian", "Q4OS", "Trinity Desktop", "Bash", "PowerShell", "UFW", "ClamAV"],
+      "techStack": [
+        "Debian",
+        "Q4OS",
+        "Trinity Desktop",
+        "Bash",
+        "PowerShell",
+        "UFW",
+        "ClamAV"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/feather-os",
@@ -508,9 +600,15 @@
       "status": "Active Development",
       "badge": "Active",
       "featured": false,
-      "lastUpdated": "2026-11-10T19:50:06Z",
+      "lastUpdated": "2026-11-10T19:49:35Z",
       "description": "IPTV streaming ecosystem pairing a dedicated Android client with channel categorization, EPG ingestion, and an automated download/distribution hub.",
-      "techStack": ["Java", "Kotlin", "Android SDK", "HLS/DASH", "M3U8 Parser"],
+      "techStack": [
+        "Java",
+        "Kotlin",
+        "Android SDK",
+        "HLS/DASH",
+        "M3U8 Parser"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/novastream-app",
@@ -545,7 +643,11 @@
       "featured": false,
       "lastUpdated": "2026-11-10T09:31:18Z",
       "description": "Next-generation video playback project integrating AI-assisted media features and smart playback controls.",
-      "techStack": ["JavaScript", "HTML5 Video", "AI Audio/Subtitles"],
+      "techStack": [
+        "JavaScript",
+        "HTML5 Video",
+        "AI Audio/Subtitles"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/AI-VideoPlayer",
@@ -573,7 +675,11 @@
       "featured": false,
       "lastUpdated": "2026-11-10T05:34:37Z",
       "description": "Spiritual and daily productivity companion built for prayer schedules, reminders, and mindful routines.",
-      "techStack": ["Mobile / Web", "Timezone Calculations", "Notifications"],
+      "techStack": [
+        "Mobile / Web",
+        "Timezone Calculations",
+        "Notifications"
+      ],
       "sources": {
         "github": {
           "repo": "chouaibe-k/IslamFlow",
@@ -601,7 +707,12 @@
       "featured": false,
       "lastUpdated": "2026-05-04T04:52:47Z",
       "description": "Background Chrome extension monitoring unread mail across multiple logged-in Gmail accounts with Manifest V3 Offscreen audio chimes and live badge counters.",
-      "techStack": ["JavaScript", "Chrome MV3", "Offscreen Audio API", "Alarms API"],
+      "techStack": [
+        "JavaScript",
+        "Chrome MV3",
+        "Offscreen Audio API",
+        "Alarms API"
+      ],
       "sources": {
         "drive": {
           "folderName": "multi_gmail_checker",
@@ -631,7 +742,13 @@
       "featured": true,
       "lastUpdated": "2026-12-08T05:50:00Z",
       "description": "Integrated executive assistant and standalone Antigravity Hub app orchestrating Google Workspace (Drive root My Drive > Antigravity, Calendar, Docs, Sheets), GitHub repositories, and live project tracking across all sessions.",
-      "techStack": ["Gemini 2.5", "Vanilla JS PWA", "GitHub API", "Google Workspace CLIs", "Python CLI"],
+      "techStack": [
+        "Gemini 2.5",
+        "Vanilla JS PWA",
+        "GitHub API",
+        "Google Workspace CLIs",
+        "Python CLI"
+      ],
       "sources": {
         "live": {
           "url": "https://chouaibe-k.github.io/antigravity-hub/",

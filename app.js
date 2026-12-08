@@ -21,6 +21,8 @@
   const DEFAULT_SETTINGS = {
     githubUser: 'chouaibe-k',
     githubToken: '',
+    geminiKey: '',
+    geminiModel: 'gemini-2.5-flash',
     antigravityUrl: 'https://antigravity.google/'
   };
 
@@ -396,13 +398,50 @@
   // Rendering Views
   // ==========================================================================
 
+  function openDirectWorkspace(projectId = null) {
+    closeDossier();
+    state.view = 'workspace';
+    document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.remove('active'));
+    const navBtn = document.getElementById('nav-workspace-btn');
+    if (navBtn) navBtn.classList.add('active');
+    renderAll();
+    if (window.AntigravityWorkspace) {
+      const targetId = projectId || state.projects.find(p => !isArchived(p.id))?.id;
+      if (targetId) window.AntigravityWorkspace.openProject(targetId);
+    }
+  }
+
   function renderAll() {
     updateSidebarCountsAndMetrics();
     updateViewHeaders();
 
+    const scrollEl = document.getElementById('content-scroll');
+    const headerEl = document.getElementById('view-header');
     const container = document.getElementById('main-content');
+    const workspaceRoot = document.getElementById('workspace-root');
     const overviewControls = document.getElementById('overview-controls');
     const metricsStrip = document.getElementById('metrics-strip');
+
+    if (state.view === 'workspace') {
+      scrollEl.classList.add('workspace-mode');
+      headerEl.style.display = 'none';
+      metricsStrip.style.display = 'none';
+      container.style.display = 'none';
+      workspaceRoot.style.display = 'flex';
+      if (window.AntigravityWorkspace && state.projects.length > 0) {
+        if (!workspaceRoot.innerHTML.trim()) {
+          window.AntigravityWorkspace.openProject(null);
+        } else {
+          window.AntigravityWorkspace.render();
+        }
+      }
+      return;
+    }
+
+    scrollEl.classList.remove('workspace-mode');
+    headerEl.style.display = 'flex';
+    container.style.display = 'block';
+    workspaceRoot.style.display = 'none';
 
     if (state.view === 'overview' || state.view === 'archived') {
       overviewControls.style.display = 'flex';
@@ -546,10 +585,17 @@
     container.querySelectorAll('[data-open-project]').forEach(el => {
       el.addEventListener('click', () => openDossier(el.dataset.openProject));
     });
+
+    container.querySelectorAll('[data-work-project]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDirectWorkspace(btn.dataset.workProject);
+      });
+    });
   }
 
   function renderQuickLinks(p) {
-    let html = '';
+    let html = `<button class="card-work-btn" data-work-project="${escapeHtml(p.id)}" title="Work directly on this project in AI Studio">Work Here</button>`;
     if (p.sources?.live?.url) {
       html += `<a class="icon-link-btn" href="${escapeHtml(p.sources.live.url)}" target="_blank" rel="noopener" title="Open Live App">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -907,6 +953,7 @@
   function getCmdKItems(query) {
     const q = query.toLowerCase().trim();
     const actions = [
+      { type: 'action', title: 'Open Work Directly (AI Studio + Code Editor)', sub: 'Edit GitHub files, commit, and chat with Gemini right here', run: () => openDirectWorkspace() },
       { type: 'action', title: 'Sync Live from GitHub & Registry', sub: 'Refresh repositories and timestamps', run: () => syncAll(false) },
       { type: 'action', title: 'Open Antigravity Workspace', sub: store.settings.antigravityUrl, run: () => window.open(store.settings.antigravityUrl, '_blank') },
       { type: 'action', title: 'Open Google Drive: My Drive > Antigravity', sub: 'Root project storage folder', run: () => window.open('https://drive.google.com/drive/folders/1fGEFbV1iQX1jm6CTXyWxp6T4O0XxuNYn', '_blank') },
@@ -971,6 +1018,8 @@
     document.getElementById('setting-antigravity-url').value = store.settings.antigravityUrl || DEFAULT_SETTINGS.antigravityUrl;
     document.getElementById('setting-github-user').value = store.settings.githubUser || 'chouaibe-k';
     document.getElementById('setting-github-token').value = store.settings.githubToken || '';
+    document.getElementById('setting-gemini-key').value = store.settings.geminiKey || '';
+    document.getElementById('setting-gemini-model').value = store.settings.geminiModel || 'gemini-2.5-flash';
     openModal('settings-modal');
   }
 
@@ -990,6 +1039,11 @@
     // Sidebar Navigation
     document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.dataset.view === 'workspace') {
+          document.getElementById('sidebar').classList.remove('mobile-open');
+          openDirectWorkspace();
+          return;
+        }
         state.view = btn.dataset.view;
         state.category = btn.dataset.cat || 'all';
         document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.remove('active'));
@@ -1113,6 +1167,11 @@
       toast(`Copied: ./hub.py inspect ${state.selectedProjectId}`);
     });
 
+    document.getElementById('drawer-work-direct-btn').addEventListener('click', () => {
+      if (!state.selectedProjectId) return;
+      openDirectWorkspace(state.selectedProjectId);
+    });
+
     // Modals close
     document.querySelectorAll('.close-modal-btn').forEach(btn => {
       btn.addEventListener('click', closeAllModals);
@@ -1128,11 +1187,16 @@
       store.settings = {
         antigravityUrl: document.getElementById('setting-antigravity-url').value.trim() || DEFAULT_SETTINGS.antigravityUrl,
         githubUser: document.getElementById('setting-github-user').value.trim() || 'chouaibe-k',
-        githubToken: document.getElementById('setting-github-token').value.trim()
+        githubToken: document.getElementById('setting-github-token').value.trim(),
+        geminiKey: document.getElementById('setting-gemini-key').value.trim(),
+        geminiModel: document.getElementById('setting-gemini-model').value || 'gemini-2.5-flash'
       };
       saveJSON(STORAGE_KEYS.settings, store.settings);
       closeAllModals();
       syncAll(false);
+      if (state.view === 'workspace' && window.AntigravityWorkspace) {
+        window.AntigravityWorkspace.openProject(null);
+      }
     });
 
     document.getElementById('push-cloud-btn').addEventListener('click', pushRegistryToGitHub);
@@ -1259,6 +1323,8 @@
     // URL Hash shortcuts
     if (window.location.hash === '#questions') {
       state.view = 'questions';
+    } else if (window.location.hash === '#workspace') {
+      state.view = 'workspace';
     } else if (window.location.hash === '#sync') {
       setTimeout(() => syncAll(false), 300);
     }
@@ -1269,6 +1335,26 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   }
+
+  // Expose internal bridge for workspace.js
+  window.AntigravityHubAPI = {
+    getProjects: () => state.projects,
+    getSettings: () => store.settings,
+    updateSettings: (patch) => {
+      store.settings = { ...store.settings, ...patch };
+      saveJSON(STORAGE_KEYS.settings, store.settings);
+    },
+    isArchived,
+    getProjectQuestions,
+    toggleQuestion: (key) => {
+      store.resolvedQ[key] = !store.resolvedQ[key];
+      saveJSON(STORAGE_KEYS.resolvedQ, store.resolvedQ);
+      updateSidebarCountsAndMetrics();
+    },
+    getNotes: (id) => store.notes[id] || '',
+    toast,
+    openSettings: openSettingsModal
+  };
 
   // Boot
   initTheme();

@@ -58,6 +58,13 @@
               </span>
               <span class="nav-count" id="count-all">0</span>
             </button>
+            <button class="nav-item" data-view="workspace" id="nav-workspace-btn">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Work Directly</span>
+              </span>
+              <span class="nav-count" style="color:var(--accent-text);background:var(--accent-soft);">Studio</span>
+            </button>
             <button class="nav-item" data-view="questions">
               <span class="nav-item-left">
                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -195,9 +202,9 @@
         </div>
       </header>
 
-      <div class="content-scroll">
+      <div id="content-scroll" class="content-scroll">
         <!-- View Header -->
-        <div class="view-header">
+        <div id="view-header" class="view-header">
           <div class="view-title-group">
             <h2 id="view-title">All Projects</h2>
             <p id="view-subtitle">Live unified index of your Antigravity projects, GitHub repositories, and Google Drive workspaces.</p>
@@ -239,6 +246,8 @@
 
         <!-- Dynamic Main View Container -->
         <section id="main-content" aria-live="polite"></section>
+        <!-- Full-height Direct Workspace Studio Container -->
+        <section id="workspace-root" class="workspace-shell" style="display:none;"></section>
       </div>
     </main>
   </div>
@@ -319,7 +328,8 @@
     <div class="drawer-footer">
       <button id="drawer-archive-btn" class="btn"></button>
       <div style="display:flex;gap:8px;">
-        <button id="drawer-copy-cli-btn" class="btn" title="Copy ./hub.py inspect command">Copy CLI Cmd</button>
+        <button id="drawer-copy-cli-btn" class="btn" title="Copy ./hub.py inspect command">Copy CLI</button>
+        <button id="drawer-work-direct-btn" class="btn btn-primary">Work Directly Here &rarr;</button>
       </div>
     </div>
   </aside>
@@ -340,28 +350,41 @@
   <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Connections and Sync Settings">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Connections &amp; Antigravity Sync</h3>
+        <h3>Connections, AI Studio &amp; Sync</h3>
         <button class="icon-link-btn close-modal-btn" aria-label="Close">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body">
         <div class="field-group">
-          <label for="setting-antigravity-url">Antigravity Workspace URL</label>
-          <input id="setting-antigravity-url" type="url" placeholder="https://antigravity.google/">
-          <span class="field-help">Used when clicking "Open Antigravity" or "Copy &amp; Open Antigravity" from any project card.</span>
+          <label for="setting-gemini-key">Gemini API Key (Enables Built-In AI Agent in "Work Directly")</label>
+          <input id="setting-gemini-key" type="password" placeholder="AIza...">
+          <span class="field-help">Get a free key in 10 seconds at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent-text);text-decoration:underline;">aistudio.google.com/apikey</a>. Stored strictly in your browser's local storage and sent only to Google's official Gemini API.</span>
         </div>
 
         <div class="field-group">
-          <label for="setting-github-user">GitHub Username</label>
-          <input id="setting-github-user" type="text" value="chouaibe-k">
-          <span class="field-help">Public repositories sync automatically with zero login.</span>
+          <label for="setting-gemini-model">Built-In AI Model</label>
+          <select id="setting-gemini-model">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast &amp; Everyday Coding)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Architecture &amp; Complex Refactoring)</option>
+          </select>
         </div>
 
         <div class="field-group">
-          <label for="setting-github-token">GitHub Personal Access Token (Optional — Private Repos &amp; Cloud Save)</label>
+          <label for="setting-github-token">GitHub Personal Access Token (Edit/Commit Files &amp; Private Repos)</label>
           <input id="setting-github-token" type="password" placeholder="ghp_... or github_pat_...">
-          <span class="field-help">Stored strictly in this browser's local storage and sent only to <code>api.github.com</code>. Enables live private repo sync (Fostrom Capital, AegisGuard, TorrentPulse, CineDrama), live commit feeds, and 1-click saving of edits back to <code>chouaibe-k/antigravity-hub</code>.</span>
+          <span class="field-help">Stored strictly in local storage and sent only to <code>api.github.com</code>. Unlocks live browsing/editing/committing files across all public &amp; private repos (Fostrom Capital, AegisGuard, TorrentPulse, CineDrama) directly from Work Directly.</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field-group">
+            <label for="setting-github-user">GitHub Username</label>
+            <input id="setting-github-user" type="text" value="chouaibe-k">
+          </div>
+          <div class="field-group">
+            <label for="setting-antigravity-url">Antigravity URL</label>
+            <input id="setting-antigravity-url" type="url" placeholder="https://antigravity.google/">
+          </div>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
@@ -467,5 +490,6 @@
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <script src="./app.js"></script>
+  <script src="./workspace.js"></script>
 </body>
 </html>
