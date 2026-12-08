@@ -1,0 +1,50 @@
+{
+  "name": "Antigravity Hub — Project Command Center",
+  "short_name": "Antigravity Hub",
+  "description": "Standalone desktop & web command center for overseeing, syncing, and launching all Antigravity projects across GitHub and Google Drive.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "categories": ["productivity", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All Projects",
+      "url": "./index.html#overview",
+      "description": "View all active Antigravity projects"
+    },
+    {
+      "name": "Open Questions",
+      "url": "./index.html#questions",
+      "description": "Review open questions across all projects"
+    },
+    {
+      "name": "Sync Now",
+      "url": "./index.html#sync",
+      "description": "Sync live GitHub repositories and Antigravity registry"
+    }
+  ]
+}

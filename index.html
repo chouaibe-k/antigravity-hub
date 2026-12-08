@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Hub — Project Overview & Sync App</title>
+  <meta name="description" content="Standalone desktop and web workspace connecting to Antigravity, GitHub, and Google Drive to oversee, query, and launch all projects.">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-identity">
+          <img src="./icon.svg" alt="Antigravity Hub" class="brand-logo">
+          <div class="brand-text">
+            <h1>Antigravity Hub</h1>
+            <span id="owner-label">Chouaïbe Kaudeer</span>
+          </div>
+        </div>
+        <button id="theme-toggle-btn" class="icon-link-btn" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Connection Status Card -->
+        <div class="connection-card">
+          <div class="connection-header">
+            <div class="connection-status">
+              <span id="sync-dot" class="status-dot"></span>
+              <span id="sync-status-label">Connected</span>
+            </div>
+            <button id="open-connections-mini" class="btn-subtle" style="font-size:11px;color:var(--accent-text);">Configure</button>
+          </div>
+          <div class="connection-meta">
+            <span id="sync-source-label">GitHub + Registry</span>
+            <span id="sync-time-label">Just now</span>
+          </div>
+        </div>
+
+        <!-- Workspace Views -->
+        <div>
+          <div class="nav-section-label">Workspace</div>
+          <nav class="nav-list">
+            <button class="nav-item active" data-view="overview" data-cat="all">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>All Projects</span>
+              </span>
+              <span class="nav-count" id="count-all">0</span>
+            </button>
+            <button class="nav-item" data-view="questions">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Open Questions</span>
+              </span>
+              <span class="nav-count" id="count-questions">0</span>
+            </button>
+            <button class="nav-item" data-view="activity">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Live Activity</span>
+              </span>
+              <span class="nav-count" id="count-activity">0</span>
+            </button>
+            <button class="nav-item" data-view="archived">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                <span>Archived</span>
+              </span>
+              <span class="nav-count" id="count-archived">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Category Filters -->
+        <div>
+          <div class="nav-section-label">Categories</div>
+          <nav class="nav-list">
+            <button class="nav-item" data-view="overview" data-cat="android">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <span>Mobile &amp; Android</span>
+              </span>
+              <span class="nav-count" id="count-android">0</span>
+            </button>
+            <button class="nav-item" data-view="overview" data-cat="os">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Desktop &amp; OS</span>
+              </span>
+              <span class="nav-count" id="count-os">0</span>
+            </button>
+            <button class="nav-item" data-view="overview" data-cat="web">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Web &amp; Corporate</span>
+              </span>
+              <span class="nav-count" id="count-web">0</span>
+            </button>
+            <button class="nav-item" data-view="overview" data-cat="media">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Media &amp; AI</span>
+              </span>
+              <span class="nav-count" id="count-media">0</span>
+            </button>
+            <button class="nav-item" data-view="overview" data-cat="extensions">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                <span>Browser Extensions</span>
+              </span>
+              <span class="nav-count" id="count-extensions">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Quick External Jump Links -->
+        <div>
+          <div class="nav-section-label">Connected Platforms</div>
+          <nav class="nav-list">
+            <a id="jump-antigravity" href="https://antigravity.google/" target="_blank" rel="noopener" class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>Open Antigravity</span>
+              </span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1fGEFbV1iQX1jm6CTXyWxp6T4O0XxuNYn" target="_blank" rel="noopener" class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Drive: Antigravity</span>
+              </span>
+            </a>
+            <a href="https://github.com/chouaibe-k?tab=repositories" target="_blank" rel="noopener" class="nav-item">
+              <span class="nav-item-left">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                <span>GitHub (@chouaibe-k)</span>
+              </span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button id="pwa-install-btn" class="btn-install">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Install Standalone App</span>
+        </button>
+        <div class="sidebar-footer-row">
+          <button id="open-settings-btn" class="sidebar-action-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Connections</span>
+          </button>
+          <button id="open-desktop-help-btn" class="sidebar-action-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Desktop App</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Stage -->
+    <main class="main-stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Search projects, stacks, repos, or open questions..." autocomplete="off">
+            <span class="kbd-hint">Ctrl K</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="sync-now-btn" class="btn" title="Sync live repositories from GitHub & Antigravity registry">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Sync Live</span>
+          </button>
+          <button id="add-project-btn" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Project</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- View Header -->
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2 id="view-title">All Projects</h2>
+            <p id="view-subtitle">Live unified index of your Antigravity projects, GitHub repositories, and Google Drive workspaces.</p>
+          </div>
+
+          <div id="overview-controls" class="view-controls">
+            <select id="sort-select" class="select-control" aria-label="Sort Projects">
+              <option value="recent">Sort: Recently Active</option>
+              <option value="name">Sort: Alphabetical</option>
+              <option value="questions">Sort: Most Open Questions</option>
+              <option value="category">Sort: Category</option>
+            </select>
+            <div class="segmented-control" role="group" aria-label="Layout View">
+              <button id="layout-grid-btn" class="segmented-btn active" title="Grid View">Grid</button>
+              <button id="layout-table-btn" class="segmented-btn" title="Table View">List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Strip -->
+        <section id="metrics-strip" class="metrics-strip" aria-label="Portfolio Metrics">
+          <div class="metric-tile">
+            <span class="metric-label">Active Projects</span>
+            <div class="metric-value"><span id="stat-active">0</span><span class="metric-sub" id="stat-total-sub">tracked</span></div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">GitHub Synced</span>
+            <div class="metric-value"><span id="stat-github">0</span><span class="metric-sub" id="stat-gh-sub">repos</span></div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Drive Workspaces</span>
+            <div class="metric-value"><span id="stat-drive">0</span><span class="metric-sub">folders</span></div>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Open Questions</span>
+            <div class="metric-value"><span id="stat-questions">0</span><span class="metric-sub">items</span></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Main View Container -->
+        <section id="main-content" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-Over Project Dossier Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="dossier-drawer" class="dossier-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="drawer-category" class="card-category"></span>
+          <span id="drawer-status" class="status-badge"></span>
+          <span id="drawer-visibility" class="tech-tag"></span>
+        </div>
+        <h3 id="drawer-title">Project Name</h3>
+        <p id="drawer-tagline" class="drawer-subtitle"></p>
+      </div>
+      <button id="close-drawer-btn" class="icon-link-btn" aria-label="Close Dossier">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Direct Resources</h4>
+        <div id="drawer-resources" class="resource-links-grid"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Overview</h4>
+        <p id="drawer-description" class="drawer-description"></p>
+        <div id="drawer-stack" class="card-meta-row" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Antigravity Bridge -->
+      <div class="drawer-section">
+        <h4>Antigravity Bridge — Instant Handoff</h4>
+        <div class="bridge-box">
+          <div class="bridge-actions">
+            <button class="btn" data-prompt-type="resume">Resume Work</button>
+            <button class="btn" data-prompt-type="audit">Status &amp; Audit</button>
+            <button class="btn" data-prompt-type="questions">Resolve Questions</button>
+            <button class="btn" data-prompt-type="sync">Sync to Drive</button>
+          </div>
+          <div id="bridge-prompt-preview" class="bridge-prompt-preview"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="copy-bridge-prompt-btn" class="btn btn-primary">Copy Prompt for Antigravity</button>
+            <button id="launch-antigravity-btn" class="btn">Copy &amp; Open Antigravity</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Key Highlights</h4>
+        <ul id="drawer-highlights" class="highlights-list"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Open Questions &amp; Next Actions</h4>
+        <div id="drawer-questions" class="questions-list"></div>
+        <form id="add-question-form" class="inline-add-form">
+          <input id="new-question-input" type="text" placeholder="Add a new question or next step..." required>
+          <button type="submit" class="btn">Add</button>
+        </form>
+      </div>
+
+      <div class="drawer-section" id="drawer-commits-section" style="display:none;">
+        <h4>Recent GitHub Commits (Live)</h4>
+        <div id="drawer-commits" class="commits-list"></div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>Personal Workspace Notes</h4>
+        <textarea id="drawer-notes" class="notes-textarea" placeholder="Write quick notes, server details, or reminders for this project (auto-saved locally)..."></textarea>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="drawer-archive-btn" class="btn"></button>
+      <div style="display:flex;gap:8px;">
+        <button id="drawer-copy-cli-btn" class="btn" title="Copy ./hub.py inspect command">Copy CLI Cmd</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div id="cmdk-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="modal-card cmdk-card">
+      <div class="cmdk-input-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdk-input" type="text" placeholder="Jump to any project, open Drive folder, or run action..." autocomplete="off">
+        <span class="kbd-hint" style="position:static;">ESC</span>
+      </div>
+      <div id="cmdk-results" class="cmdk-results"></div>
+    </div>
+  </div>
+
+  <!-- Connections & Live Sync Settings Modal -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Connections and Sync Settings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Connections &amp; Antigravity Sync</h3>
+        <button class="icon-link-btn close-modal-btn" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="setting-antigravity-url">Antigravity Workspace URL</label>
+          <input id="setting-antigravity-url" type="url" placeholder="https://antigravity.google/">
+          <span class="field-help">Used when clicking "Open Antigravity" or "Copy &amp; Open Antigravity" from any project card.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="setting-github-user">GitHub Username</label>
+          <input id="setting-github-user" type="text" value="chouaibe-k">
+          <span class="field-help">Public repositories sync automatically with zero login.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="setting-github-token">GitHub Personal Access Token (Optional — Private Repos &amp; Cloud Save)</label>
+          <input id="setting-github-token" type="password" placeholder="ghp_... or github_pat_...">
+          <span class="field-help">Stored strictly in this browser's local storage and sent only to <code>api.github.com</code>. Enables live private repo sync (Fostrom Capital, AegisGuard, TorrentPulse, CineDrama), live commit feeds, and 1-click saving of edits back to <code>chouaibe-k/antigravity-hub</code>.</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+          <button id="push-cloud-btn" class="btn">Push Changes to GitHub Registry</button>
+          <button id="export-json-btn" class="btn">Export projects.json Backup</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn close-modal-btn">Cancel</button>
+        <button id="save-settings-btn" class="btn btn-primary">Save &amp; Re-Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Project Modal -->
+  <div id="add-project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Add Project">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Register New Project</h3>
+        <button class="icon-link-btn close-modal-btn" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="add-project-form" class="modal-body">
+        <div class="field-group">
+          <label for="add-name">Project Name *</label>
+          <input id="add-name" type="text" required placeholder="e.g. Portfolio Tracker App">
+        </div>
+        <div class="field-group">
+          <label for="add-tagline">Short Tagline *</label>
+          <input id="add-tagline" type="text" required placeholder="One-line summary of what this project does">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="field-group">
+            <label for="add-category">Category</label>
+            <select id="add-category">
+              <option value="android|Mobile & Android">Mobile &amp; Android</option>
+              <option value="os|Desktop & OS">Desktop &amp; OS</option>
+              <option value="web|Web & Corporate">Web &amp; Corporate</option>
+              <option value="media|Media & AI">Media &amp; AI</option>
+              <option value="extensions|Browser Extensions">Browser Extensions</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="add-status">Status</label>
+            <input id="add-status" type="text" value="Active Development">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="add-github">GitHub Repository URL (optional)</label>
+          <input id="add-github" type="url" placeholder="https://github.com/chouaibe-k/repo-name">
+        </div>
+        <div class="field-group">
+          <label for="add-drive">Google Drive Folder URL (optional)</label>
+          <input id="add-drive" type="url" placeholder="https://drive.google.com/drive/folders/...">
+        </div>
+        <div class="field-group">
+          <label for="add-stack">Tech Stack (comma-separated)</label>
+          <input id="add-stack" type="text" placeholder="JavaScript, Python, Android">
+        </div>
+        <div class="modal-footer" style="padding:12px 0 0;border:none;">
+          <button type="button" class="btn close-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Hub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Desktop Standalone App Info Modal -->
+  <div id="desktop-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Run as Standalone Desktop App">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Run as a Separate Desktop Window</h3>
+        <button class="icon-link-btn close-modal-btn" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="drawer-description">Antigravity Hub is built as a standalone Progressive Web App so it opens in its own dedicated native window — completely separate from your Antigravity browser tab.</p>
+
+        <div class="bridge-box">
+          <strong style="font-size:13px;">Option 1: One-Click Browser Install (Recommended)</strong>
+          <p class="field-help">In Chrome or Microsoft Edge, click the <strong>Install icon</strong> on the right edge of the address bar (or Menu &rarr; Apps &rarr; <em>Install Antigravity Hub</em>). Pin it to your Windows Taskbar or Desktop for instant launch.</p>
+        </div>
+
+        <div class="bridge-box">
+          <strong style="font-size:13px;">Option 2: Windows Standalone Window Launcher</strong>
+          <p class="field-help">Download <code>Install-Desktop-Shortcut.bat</code> from your Google Drive folder (<code>My Drive &gt; Antigravity &gt; Antigravity Hub App</code>) and double-click it. It creates a Desktop shortcut that opens Antigravity Hub in pure borderless app-window mode.</p>
+        </div>
+
+        <div class="bridge-box">
+          <strong style="font-size:13px;">Keeping Synced With Antigravity</strong>
+          <p class="field-help">Every time you build or modify a project in Antigravity, just tell Antigravity: <code>Sync my Antigravity Hub</code> (which runs <code>./hub.py sync</code>) — your standalone app updates automatically on next launch or click of <strong>Sync Live</strong>.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary close-modal-btn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
